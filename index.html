@@ -9,7 +9,7 @@
     <body>
         <div class="container">
             <h1>Spanzuratoarea</h1>
-            <div>
+            <div id="setari-joc">
                 <h2>Seteaza jocul</h2>
                 <label for="dificultate">Selecteaza dificultatea:</label>
                 <select id="dificultate">
@@ -22,6 +22,26 @@
                 <input type="password" id="input-cuvant" placeholder="Introdu cuvantul ...">
                 <br>
                 <button id="start">Start</button>
+                <p id="mesaj-eroare"></p>
+            </div>
+            <div id="joc">
+                <div id="desen"></div>
+                <div id="cuvant"></div>
+                <p>Vieti ramase: <span id="vieti"></span></p>
+                <p>Litere gresite: <span id="gresite"></span></p>
+                <p id="mesaj-joc"></p>
+                <div>
+                    <label for="input-litera">Introduceti o litera:</label>
+                    <input type="text" id="input-litera" maxlength="1">
+                    <button id="ghiceste">Ghiceste</button>
+                </div>
+            </div>
+            <div id="final-joc">
+                <h2 id="rezultat"></h2>
+                <p>Mai doriti o runda?</p>
+                <button>Da, vreau o runda noua</button>
+                <button>Nu, vreau sa inchid jocul</button>
+                <h3>Multumim pentru joc!</h3>
             </div>
     </body>
 </html>
