@@ -46,6 +46,10 @@ function valideazaSiIncepe() {
     //Trecere la ecranul de joc
     document.getElementById("setare-joc").classList.add("ascuns");
     document.getElementById("joc").classList.remove("ascuns");
+    
+    const desen = document.getElementById("desen");
+    desen.style.display = "none";
+    desen.src = "";
 
     actualizeazaEcranJoc();
 }
@@ -114,35 +118,27 @@ function ghicesteLitera() {
 // Logica de desenare a omuletului spanzurat
 function deseneazaOmulet(stadiu) {
     const desen = document.getElementById("desen");
-    let grafica = [
-        "      \n      \n      \n      \n      \n      \n=========",
-        "  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========",
-        "  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========",
-        "  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========",
-        "  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========",
-        "  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========",
-        "  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========",
-        "  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n========="
-    ];
+    let imagineDeAfisat = "1.png"; // Imaginea de start
 
-    let partiCorp = [
-        "Picior drept", "Picior stang", "Brat drept", "Brat stang", "Trunchi", "Cap", "Stalp"
-    ];
+    if (vietiMaxime === 10) { // Usor
+        if (stadiu > 0) imagineDeAfisat = `${stadiu + 1}.png`;
+    } else if (vietiMaxime === 8) { // Mediu
+        const mapareStadiu = {
+            0: "1.png", 1: "2.png", 2: "3.png", 3: "5.png", 4: "7.png",
+            5: "8.png", 6: "9.png", 7: "10.png"
+        };
+        imagineDeAfisat = mapareStadiu[stadiu];
+    } else if (vietiMaxime === 5) { // Greu
+        const mapareStadiu = {
+            0: "1.png", 1: "3.png", 2: "5.png", 3: "7.png", 4: "10.png"
+        };
+        imagineDeAfisat = mapareStadiu[stadiu];
+    }
 
-    let stadiuDesen = Math.min(stadiu, partiCorp.length);
-    let textDesen = "Stadiu: " + (stadiuDesen > 0 ? partiCorp.slice(0, stadiuDesen).join(", ") : "Nimic") + "\n\n";
-
-
-    // Simplificarea logicii de desenare
-    let desenFinal = "";
-    if (stadiu >= 1) desenFinal += "Cap\n";
-    if (stadiu >= 2) desenFinal += "Trunchi\n";
-    if (stadiu >= 3) desenFinal += "Brat stang\n";
-    if (stadiu >= 4) desenFinal += "Brat drept\n";
-    if (stadiu >= 5) desenFinal += "Picior stang\n";
-    if (stadiu >= 6) desenFinal += "Picior drept\n";
-
-    desen.innerText = desenFinal;
+    if (imagineDeAfisat) {
+        desen.src = `assets/images/${imagineDeAfisat}`;
+        desen.style.display = "inline-block";
+    }
 }
 
 // Afisarea ecranului final al jocului
@@ -170,6 +166,10 @@ function reseteazaJocul() {
     const butoane = document.querySelectorAll("#final-joc button");
     butoane.forEach(buton => buton.style.display = "inline-block");
     document.getElementById("mesaj-ramas-bun").classList.add("ascuns");
+    
+    const desen = document.getElementById("desen");
+    desen.src = "";
+    desen.style.display = "none";
 }
 
 // Inchiderea jocului

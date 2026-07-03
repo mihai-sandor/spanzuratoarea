@@ -59,12 +59,6 @@ button:hover {
     color: #43b581;
 }
 #desen {
-    font-family: monospace;
-    white-space: pre;
-    background-color: #1e2124;
-    padding: 20px;
-    border-radius: 5px;
-    display: inline-block;
-    text-align: left;
-    min-height: 120px;
+    max-height: 200px;
+    margin-bottom: 20px;
 }
