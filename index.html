@@ -3,26 +3,26 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Spanzuratoarea</title>
+        <title>Spânzurătoarea</title>
         <link rel="stylesheet" href="assets/css/style.css">
     </head>
     <body>
         <div class="container">
-            <h1>Spanzuratoarea</h1>
+            <h1>Spânzurătoarea</h1>
             <div id="setare-joc">
                 <!-- Setare joc -->
-                <h2>Seteaza jocul</h2>
+                <h2>Setează jocul</h2>
                 <!-- Selectare dificultate -->
-                <label for="dificultate">Selecteaza dificultatea:</label>
+                <label for="dificultate">Selectează dificultatea:</label>
                 <select id="dificultate">
-                    <option value="usor">Usor (max 5 litere, 10 încercări)</option>
-                    <option value="mediu">Mediu (min 6 si max 9 litere, 8 încercări)</option>
+                    <option value="usor">Ușor (max 5 litere, 10 încercări)</option>
+                    <option value="mediu">Mediu (min 6 și max 9 litere, 8 încercări)</option>
                     <option value="greu">Greu (min 10 litere, 5 încercări)</option>
                 </select>
                 <br>
                 <!-- Introducere cuvant -->
-                <label for="input-cuvant">Introduceti cuvantul:</label>
-                <input type="password" id="input-cuvant" placeholder="Introdu cuvantul ...">
+                <label for="input-cuvant">Introduceți cuvântul:</label>
+                <input type="password" id="input-cuvant" placeholder="Introdu cuvântul ...">
                 <br>
                 <!-- Buton start -->
                 <button onclick="valideazaSiIncepe()">Start</button>
@@ -32,22 +32,22 @@
             <div id="joc" class="ascuns">
                 <img id="desen" src="" alt="Spanzuratoarea">       
                 <div id="cuvant"></div>
-                <p>Vieti ramase: <span id="vieti"></span></p>
-                <p>Litere gresite: <span id="litere-gresite"></span></p>
+                <p>Vieți rămase: <span id="vieti"></span></p>
+                <p>Litere greșite: <span id="litere-gresite"></span></p>
                 <p id="mesaj-joc"></p>
                 <div>
-                    <label for="input-litera">Introduceti o litera:</label>
+                    <label for="input-litera">Introduceți o literă:</label>
                     <input type="text" id="input-litera" maxlength="1">
-                    <button onclick="ghicesteLitera()">Ghiceste</button>
+                    <button onclick="ghicesteLitera()">Ghicește</button>
                 </div>
             </div>
             <!-- Final joc -->
             <div id="final-joc" class="ascuns">
                 <h2 id="rezultat"></h2>
-                <p>Mai doriti o runda?</p>
-                <button onclick="reseteazaJocul()">Da, vreau o runda noua</button>
-                <button onclick="inchideJoc()">Nu, vreau sa inchid jocul</button>
-                <h3 id="mesaj-ramas-bun">Multumim pentru joc!</h3>
+                <p>Mai doriți o rundă?</p>
+                <button onclick="reseteazaJocul()">Da, vreau o rundă nouă</button>
+                <button onclick="inchideJoc()">Nu, vreau să închid jocul</button>
+                <h3 id="mesaj-ramas-bun">Mulțumim pentru joc!</h3>
             </div>
         </div>
     </body>
