@@ -9,39 +9,39 @@
     <body>
         <div class="container">
             <h1>Spanzuratoarea</h1>
-            <div id="setari-joc">
+            <div id="setare-joc">
                 <h2>Seteaza jocul</h2>
                 <label for="dificultate">Selecteaza dificultatea:</label>
                 <select id="dificultate">
-                    <option value="usor">Usor (max 7 litere, 10 încercări)</option>
-                    <option value="mediu">Mediu (min 6 litere, 8 încercări)</option>
+                    <option value="usor">Usor (max 5 litere, 10 încercări)</option>
+                    <option value="mediu">Mediu (min 6 si max 9 litere, 8 încercări)</option>
                     <option value="greu">Greu (min 10 litere, 5 încercări)</option>
                 </select>
                 <br>
                 <label for="input-cuvant">Introduceti cuvantul:</label>
                 <input type="password" id="input-cuvant" placeholder="Introdu cuvantul ...">
                 <br>
-                <button id="start">Start</button>
+                <button onclick="valideazaSiIncepe()">Start</button>
                 <p id="mesaj-eroare"></p>
             </div>
-            <div id="joc">
+            <div id="joc" class="ascuns">
                 <div id="desen"></div>
                 <div id="cuvant"></div>
                 <p>Vieti ramase: <span id="vieti"></span></p>
-                <p>Litere gresite: <span id="gresite"></span></p>
+                <p>Litere gresite: <span id="litere-gresite"></span></p>
                 <p id="mesaj-joc"></p>
                 <div>
                     <label for="input-litera">Introduceti o litera:</label>
                     <input type="text" id="input-litera" maxlength="1">
-                    <button id="ghiceste">Ghiceste</button>
+                    <button onclick="ghicesteLitera()">Ghiceste</button>
                 </div>
             </div>
-            <div id="final-joc">
+            <div id="final-joc" class="ascuns">
                 <h2 id="rezultat"></h2>
                 <p>Mai doriti o runda?</p>
-                <button>Da, vreau o runda noua</button>
-                <button>Nu, vreau sa inchid jocul</button>
-                <h3>Multumim pentru joc!</h3>
+                <button onclick="reseteazaJocul()">Da, vreau o runda noua</button>
+                <button onclick="inchideJoc()">Nu, vreau sa inchid jocul</button>
+                <h3 id="mesaj-ramas-bun">Multumim pentru joc!</h3>
             </div>
     </body>
     <script src="assets/javascript/script.js"></script>
